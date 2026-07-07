@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QUERY Method BFF Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="hero__label">HTTP QUERY × BFF / RLS Lab</p>
+        <h1>複雑な検索条件をボディで渡す、安全な読み取り API</h1>
+        <p class="hero__lead">
+          データ分析基盤の BFF で RLS（Row Level Security）コンテキストと
+          ネストしたフィルタ条件を JSON ボディで受け渡すケースを、
+          新 HTTP メソッド <code>QUERY</code>（RFC 10008）で再現する実験デモです。
+        </p>
+        <div class="hero__badges">
+          <span>Hono</span>
+          <span>TypeScript</span>
+          <span>Node.js</span>
+          <span>RFC 10008</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel">
+          <h2>リクエスト</h2>
+          <p class="panel__hint">
+            BFF セッションから解決した RLS コンテキストと、ダッシュボードの検索条件を
+            <code>QUERY /metrics</code> の JSON ボディに載せます。
+          </p>
+
+          <form id="queryForm" class="form">
+            <fieldset>
+              <legend>RLS コンテキスト</legend>
+              <label>
+                tenantId
+                <select name="tenantId" id="tenantId">
+                  <option value="tenant-a">tenant-a</option>
+                  <option value="tenant-b">tenant-b</option>
+                </select>
+              </label>
+              <label>
+                organizationIds（カンマ区切り）
+                <input name="organizationIds" id="organizationIds" value="1,2" />
+              </label>
+              <label>
+                locationIds（カンマ区切り・空可）
+                <input name="locationIds" id="locationIds" placeholder="10,20" />
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>検索フィルタ</legend>
+              <label>
+                dateRange.start
+                <input name="dateStart" id="dateStart" value="2026-06-01" />
+              </label>
+              <label>
+                dateRange.end
+                <input name="dateEnd" id="dateEnd" value="2026-06-07" />
+              </label>
+              <label>
+                regionIds
+                <input name="regionIds" id="regionIds" value="1,2" />
+              </label>
+              <label>
+                assetTypes
+                <input name="assetTypes" id="assetTypes" value="ATM,RBW100" />
+              </label>
+              <label>
+                serialNumber（部分一致）
+                <input name="serialNumber" id="serialNumber" placeholder="SN-A" />
+              </label>
+              <label>
+                limit
+                <input name="limit" id="limit" type="number" min="1" max="100" value="5" />
+              </label>
+            </fieldset>
+
+            <div class="form__actions">
+              <button type="submit" class="btn btn--primary">QUERY で送信</button>
+              <button type="button" id="optionsBtn" class="btn">OPTIONS で能力確認</button>
+            </div>
+          </form>
+
+          <details class="curl">
+            <summary>curl 例</summary>
+            <pre id="curlExample"></pre>
+          </details>
+        </section>
+
+        <section class="panel">
+          <h2>レスポンス</h2>
+          <div id="statusBar" class="status-bar">待機中</div>
+          <pre id="responseBody" class="response">{}</pre>
+        </section>
+      </main>
+
+      <section class="compare panel panel--wide">
+        <h2>GET / POST / QUERY の位置づけ</h2>
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>GET</th>
+              <th>POST</th>
+              <th>QUERY</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>リソースを変更しない</td>
+              <td>✅</td>
+              <td>❌</td>
+              <td>✅</td>
+            </tr>
+            <tr>
+              <td>リクエストボディを使える</td>
+              <td>❌</td>
+              <td>✅</td>
+              <td>✅</td>
+            </tr>
+            <tr>
+              <td>レスポンスをキャッシュできる</td>
+              <td>✅</td>
+              <td>❌</td>
+              <td>✅</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="compare__note">
+          分析ダッシュボード BFF では、RLS スコープと多段フィルタを URL に載せると長大化・可視化の問題が出やすく、
+          <code>POST /metrics/search</code> だと「検索なのに POST」という意味論のズレが残ります。
+          <code>QUERY</code> はそのギャップを埋める選択肢として検討できます。
+        </p>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Metier Labs —
+          <a href="https://metier-profiles.web.app/#labs" target="_blank" rel="noopener noreferrer"
+            >Portfolio Labs</a
+          >
+          ·
+          <a
+            href="https://www.rfc-editor.org/rfc/rfc10008.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >RFC 10008</a
+          >
+        </p>
+      </footer>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

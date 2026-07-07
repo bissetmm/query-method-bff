@@ -1,0 +1,29 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/functions/node_modules
+
+# build
+/dist
+/functions/lib
+/functions/dist
+
+# firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# vercel
+.vercel
+
+# wrangler
+.wrangler/
+.dev.vars
+
+# env
+.env
+.env.*
+
+# os
+.DS_Store

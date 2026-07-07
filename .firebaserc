@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "metier-profiles"
+  },
+  "targets": {
+    "metier-profiles": {
+      "hosting": {
+        "query-method-bff": [
+          "query-method-bff"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

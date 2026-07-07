@@ -1,0 +1,23 @@
+{
+  "name": "query-method-bff-functions",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "serve": "npm run build && firebase emulators:start --only functions,hosting"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.5.0",
+    "firebase-functions": "^6.3.2",
+    "hono": "^4.8.3",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "typescript": "^5.8.3"
+  }
+}
