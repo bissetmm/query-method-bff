@@ -26,6 +26,12 @@ Metier ポートフォリオ [Labs](https://metier-profiles.web.app/#labs) 掲�
 | フレームワーク | [Hono](https://hono.dev/) |
 | バリデーション | Zod + @hono/zod-validator |
 | デモ UI | 静的 HTML / CSS / JS |
+| 本番ホスト | [Cloudflare Workers](https://query-method-bff.cottony-cashew-f5d.workers.dev) |
+
+## ライブデモ
+
+- **デモ URL:** https://query-method-bff.cottony-cashew-f5d.workers.dev
+- **GitHub:** https://github.com/bissetmm/query-method-bff（公開後）
 
 ## クイックスタート
 
@@ -129,6 +135,28 @@ query-method-bff/
 - `QUERY` は 2026 年時点では **Proposed Standard**（RFC 10008）であり、ブラウザ・プロキシ・CDN の対応はこれからです。
 - 本番導入前は `POST` との **併用・フォールバック** を検討してください。
 - 本デモの RLS はリクエストボディの値でフィルタする **簡略化モデル** です。実際の BFF ではセッション（Redis 等）から RLS を解決し、クライアントから tenantId を直接受け取らない設計が一般的です。
+
+## デプロイ
+
+### Cloudflare Workers（推奨・QUERY 対応）
+
+```bash
+npm run build
+npx wrangler login   # 初回のみ
+npm run deploy
+```
+
+### Firebase Hosting（静的 UI のみ）
+
+`metier-profiles` プロジェクトの `query-method-bff` サイトへ静的ファイルを配信します（API は別途 Workers 等が必要）。
+
+```bash
+npm run deploy:firebase
+```
+
+### Firebase Cloud Functions
+
+`metier-profiles` プロジェクトは Blaze プランへのアップグレードが必要です。`functions/` に Hono ラッパーを同梱済みです。
 
 ## ライセンス
 
