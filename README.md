@@ -20,17 +20,17 @@ Metier ポートフォリオ [Labs](https://metier-profiles.web.app/#labs) 掲�
 
 ## 技術スタック
 
-| 項目 | 内容 |
-|------|------|
-| ランタイム | Node.js 22+（Bun でも動作可能） |
-| フレームワーク | [Hono](https://hono.dev/) |
-| バリデーション | Zod + @hono/zod-validator |
-| デモ UI | 静的 HTML / CSS / JS |
-| 本番ホスト | [Cloudflare Workers](https://query-method-bff.cottony-cashew-f5d.workers.dev) |
+| 項目           | 内容                                                                          |
+| -------------- | ----------------------------------------------------------------------------- |
+| ランタイム     | Node.js 22+（Bun でも動作可能）                                               |
+| フレームワーク | [Hono](https://hono.dev/)                                                     |
+| バリデーション | Zod + @hono/zod-validator                                                     |
+| デモ UI        | 静的 HTML / CSS / JS                                                          |
+| 本番ホスト     | [Cloudflare Workers](https://query-method-bff.cottony-cashew-f5d.workers.dev) |
 
 ## ライブデモ
 
-- **デモ URL:** https://query-method-bff.cottony-cashew-f5d.workers.dev
+- **デモ URL:** https://query-method-bff.bissetmm.workers.dev
 - **GitHub:** https://github.com/bissetmm/query-method-bff（公開後）
 
 ## クイックスタート
@@ -89,16 +89,16 @@ curl -s -X QUERY http://localhost:3000/metrics \
 
 #### リクエストボディ
 
-| フィールド | 型 | 説明 |
-|-----------|-----|------|
-| `rls.tenantId` | string | テナント ID（必須） |
-| `rls.organizationIds` | number[] | 組織スコープ（任意） |
-| `rls.locationIds` | number[] | 拠点スコープ（任意） |
-| `filter.dateRange` | `{ start, end }` | 日付範囲（任意） |
-| `filter.regionIds` | number[] | 地域 ID（任意） |
-| `filter.assetTypes` | string[] | 機種（任意） |
-| `filter.serialNumber` | string | シリアル部分一致（任意） |
-| `filter.limit` | number | 最大件数 1–100（任意） |
+| フィールド            | 型               | 説明                     |
+| --------------------- | ---------------- | ------------------------ |
+| `rls.tenantId`        | string           | テナント ID（必須）      |
+| `rls.organizationIds` | number[]         | 組織スコープ（任意）     |
+| `rls.locationIds`     | number[]         | 拠点スコープ（任意）     |
+| `filter.dateRange`    | `{ start, end }` | 日付範囲（任意）         |
+| `filter.regionIds`    | number[]         | 地域 ID（任意）          |
+| `filter.assetTypes`   | string[]         | 機種（任意）             |
+| `filter.serialNumber` | string           | シリアル部分一致（任意） |
+| `filter.limit`        | number           | 最大件数 1–100（任意）   |
 
 #### レスポンス
 
@@ -140,8 +140,11 @@ query-method-bff/
 
 ### Cloudflare Workers（推奨・QUERY 対応）
 
+**Node.js 20 以上が必要です**（Wrangler 4 は Node 14 では `Unexpected token '{'` になります）。
+
 ```bash
-npm run build
+nvm use          # .nvmrc → Node 22
+npm install
 npx wrangler login   # 初回のみ
 npm run deploy
 ```
